@@ -228,7 +228,7 @@ function wrapText(s: string, maxWidth: number, scale: number): string[] {
 // Each icon draws inside a square of side `s` at (x, y) on a coloured tile.
 type IconKind =
   | "missile" | "capitol" | "chip" | "flags"
-  | "cyber" | "boat" | "candle" | "music";
+  | "cyber" | "boat" | "candle" | "music" | "planet";
 
 function drawIcon(kind: IconKind, x: number, y: number, s: number, bg: RGBA): void {
   fillRect(x, y, s, s, bg);
@@ -312,6 +312,35 @@ function drawIcon(kind: IconKind, x: number, y: number, s: number, bg: RGBA): vo
     fillRect(X(43), Y(20), 5, 50, white);
     fillTriangle(X(48), Y(20), X(74), Y(32), X(48), Y(36), white);
     fillCircle(X(70), Y(30), 4, GOLD);
+  } else if (kind === "planet") {
+    // Ringed planet with stars.
+    fillCircle(X(18), Y(18), 3, white);
+    fillCircle(X(78), Y(16), 3, GOLD);
+    fillCircle(X(84), Y(66), 2, white);
+    // Back half of the ring (upper arc).
+    let px0 = X(48 + 38 * Math.cos(Math.PI));
+    let py0 = Y(48 + 13 * Math.sin(Math.PI));
+    for (let t = Math.PI + 0.2; t <= Math.PI * 2; t += 0.2) {
+      const px1 = X(48 + 38 * Math.cos(t));
+      const py1 = Y(48 + 13 * Math.sin(t));
+      drawLine(px0, py0, px1, py1, light, 3);
+      px0 = px1;
+      py0 = py1;
+    }
+    // Planet body.
+    fillCircle(X(48), Y(48), 23, white);
+    fillRect(X(30), Y(40), 36, 5, light);
+    fillRect(X(30), Y(52), 36, 5, light);
+    // Front half of the ring (lower arc).
+    px0 = X(48 + 38 * Math.cos(0));
+    py0 = Y(48 + 13 * Math.sin(0));
+    for (let t = 0.2; t <= Math.PI; t += 0.2) {
+      const px1 = X(48 + 38 * Math.cos(t));
+      const py1 = Y(48 + 13 * Math.sin(t));
+      drawLine(px0, py0, px1, py1, GOLD, 3);
+      px0 = px1;
+      py0 = py1;
+    }
   }
 }
 
@@ -333,11 +362,11 @@ const STORIES: Story[] = [
     tile: [122, 31, 31, 255],
   },
   {
-    tag: "UNITED STATES",
-    title: "EPSTEIN FILES BILL PASSES",
-    body: "The US Senate votes unanimously to release the Epstein files, days after the House passed the bill 419-4. It now goes to President Trump to sign.",
-    icon: "capitol",
-    tile: [31, 58, 95, 255],
+    tag: "SPACE",
+    title: "EUROPA CLIPPER FLIES BY EARTH",
+    body: "NASA's Europa Clipper swoops past Earth today, borrowing our planet's gravity to speed toward Jupiter's moon Europa, arriving in 2030.",
+    icon: "planet",
+    tile: [64, 48, 110, 255],
   },
   {
     tag: "TECHNOLOGY",
